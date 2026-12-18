@@ -5,7 +5,7 @@
 namespace bliss::core
 {
     Game::Game(SdlContext& p_Instance)
-        : m_Instance(p_Instance)
+        : m_Instance(p_Instance), m_ResourceManager(p_Instance)
     {
 
     }

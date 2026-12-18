@@ -13,7 +13,7 @@ namespace bliss::core
 
     private:
         SdlContext& m_Instance;
-        ResourceManager m_ResourceManager;
+        bliss::util::ResourceManager m_ResourceManager;
         bool m_RunCond { true };
 
         void update(double p_DeltaTime);

@@ -1,10 +1,11 @@
 #include <iostream>
 
+#include "resource_manager.h"
 #include <SDL3_image/SDL_image.h>
 
 namespace bliss::util
 {
-    ResourceManager::ResourceManager(core::SdlContext& p_Instance)
+    ResourceManager::ResourceManager(bliss::core::SdlContext& p_Instance)
         : m_Instance(p_Instance)
     {
 
