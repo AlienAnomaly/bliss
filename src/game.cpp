@@ -67,8 +67,6 @@ namespace bliss::core
             {
                 update(fixedDt);
                 accumulator -= fixedDt;
-
-                std::cout << "Delta: " << fixedDt << "\n";
             }
 
             render();

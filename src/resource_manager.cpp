@@ -32,6 +32,10 @@ namespace bliss::util
         if (!tempSurface)
         {
             // TODO: Log errors here
+            std::cout 
+                << "Failed to create temporary image surface. Error: " 
+                << SDL_GetError() 
+                << "\n";
             return false;
         }
 
@@ -39,6 +43,11 @@ namespace bliss::util
         if (!newTexture)
         {
             // TODO: Log errors here
+            std::cout 
+                << "Failed to create finalized texture: "
+                << SDL_GetError()
+                << "\n";
+                
             SDL_DestroySurface(tempSurface);
             return false;
         }
