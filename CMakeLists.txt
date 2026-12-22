@@ -9,6 +9,7 @@ add_executable(bliss
     src/sdl_context.cpp
     src/game.cpp
     src/resource_manager.cpp
-    src/entity_manager.cpp)
+    src/entity_manager.cpp
+    src/level_manager.cpp)
 
 target_link_libraries(bliss PRIVATE SDL3 SDL3_image)

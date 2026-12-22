@@ -1,7 +1,6 @@
 #pragma once
 
-#include "sdl_context.h"
-#include "resource_manager.h"
+#include "level_manager.h"
 
 namespace bliss::core
 {
@@ -13,6 +12,7 @@ namespace bliss::core
 
     private:
         bool m_RunCond { true };
+        LevelManager m_LevelManager;
         
         void update(double p_DeltaTime);
         void render();

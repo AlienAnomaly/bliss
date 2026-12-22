@@ -1,4 +1,5 @@
 #include "game.h"
+#include "resource_manager.h"
 #include "entity_manager.h"
 
 #include <iostream>
@@ -55,6 +56,8 @@ namespace bliss::core
 
     void Game::run()
     {
+        auto& entityManager = ecs::EntityManager::getInstance();
+
         const double maxFrameTime = 0.25;
         const double fixedDt = 1.0 / 60.0;
         const float freq = (double)SDL_GetPerformanceFrequency();
@@ -62,7 +65,10 @@ namespace bliss::core
         uint64_t lastTime = SDL_GetPerformanceCounter();
         double accumulator = 0.0;
 
-        ecs::Entity* player = ecs::EntityManager::getInstance().createEntity("player", "../assets/test.png");
+        // level data.
+        ecs::Entity* entity = entityManager.createEntity("player", "../assets/test.png");
+        if (!entity)
+            return;
 
         while (m_RunCond)
         {
