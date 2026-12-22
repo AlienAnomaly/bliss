@@ -6,21 +6,29 @@
 
 #include "sdl_context.h"
 
-// namespace bliss { namespace core { class SdlContext; } }
-
 namespace bliss::util
 {
     class ResourceManager
     {
-    public:
-        ResourceManager(bliss::core::SdlContext& p_Instance);
+    private:
+        ResourceManager();
         ~ResourceManager();
+    
+    public:    
+        static ResourceManager& getInstance() noexcept;
 
-        const SDL_Texture* getTexture(const std::string& p_KeyName) const;
-        bool loadTexture(const std::string& p_AssetPath, const std::string& p_KeyName);
+        ResourceManager(const ResourceManager&) = delete;
+        ResourceManager(const ResourceManager&&) = delete;
+        ResourceManager& operator=(const ResourceManager&) = delete;
+        ResourceManager& operator=(const ResourceManager&&) = delete;
+    
+        static SDL_Texture* getTexture(const std::string& p_KeyName);
+        static bool loadTexture(const std::string& p_AssetPath, const std::string& p_KeyName);
+    
+    public:
+        std::unordered_map<std::string, SDL_Texture*> getTextures() const;   
 
     private:
-        bliss::core::SdlContext& m_Instance;
-        std::unordered_map<std::string, SDL_Texture*> m_TextureMap;
+        static std::unordered_map<std::string, SDL_Texture*> m_TextureMap;
     };
 }

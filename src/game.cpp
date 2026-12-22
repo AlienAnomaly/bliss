@@ -1,11 +1,11 @@
 #include "game.h"
+#include "entity_manager.h"
 
 #include <iostream>
 
 namespace bliss::core
 {
-    Game::Game(SdlContext& p_Instance)
-        : m_Instance(p_Instance), m_ResourceManager(p_Instance)
+    Game::Game()
     {
 
     }
@@ -17,9 +17,20 @@ namespace bliss::core
 
     void Game::render()
     {
-        SDL_SetRenderDrawColor(&m_Instance.getRendererHandle(), 100, 20, 40, 255);
-        SDL_RenderClear(&m_Instance.getRendererHandle());
-        SDL_RenderPresent(&m_Instance.getRendererHandle());
+        SDL_Renderer* renderer = &SdlContext::getInstance().getRendererHandle();
+
+        SDL_SetRenderDrawColor(renderer, 100, 20, 40, 255);
+        SDL_RenderClear(renderer);
+
+        for (const auto& pair : util::ResourceManager::getInstance().getTextures())
+        {
+            if (pair.second)
+            {
+                SDL_RenderTexture(&SdlContext::getInstance().getRendererHandle(), pair.second, NULL, NULL);
+            }
+        }
+
+        SDL_RenderPresent(renderer);
     }
 
     void Game::pollEvents()
@@ -50,6 +61,8 @@ namespace bliss::core
 
         uint64_t lastTime = SDL_GetPerformanceCounter();
         double accumulator = 0.0;
+
+        ecs::Entity* player = ecs::EntityManager::getInstance().createEntity("player", "../assets/test.png");
 
         while (m_RunCond)
         {

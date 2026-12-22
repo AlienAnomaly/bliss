@@ -5,8 +5,9 @@
 
 namespace bliss::util
 {
-    ResourceManager::ResourceManager(bliss::core::SdlContext& p_Instance)
-        : m_Instance(p_Instance)
+    std::unordered_map<std::string, SDL_Texture*> ResourceManager::m_TextureMap;
+
+    ResourceManager::ResourceManager()
     {
 
     }
@@ -17,7 +18,13 @@ namespace bliss::util
             if (item.second) SDL_DestroyTexture(item.second);
     }
 
-    const SDL_Texture* ResourceManager::getTexture(const std::string& p_KeyName) const
+    ResourceManager& ResourceManager::getInstance() noexcept
+    {   
+        static ResourceManager resourceManager;
+        return resourceManager;
+    }
+
+    SDL_Texture* ResourceManager::getTexture(const std::string& p_KeyName)
     {
         auto it = m_TextureMap.find(p_KeyName);
         if (it != m_TextureMap.end()) return it->second;
@@ -26,6 +33,8 @@ namespace bliss::util
 
     bool ResourceManager::loadTexture(const std::string& p_AssetPath, const std::string& p_KeyName)
     {
+        SDL_Renderer* renderer = &core::SdlContext::getInstance().getRendererHandle();
+
         if (m_TextureMap.find(p_KeyName) != m_TextureMap.end()) return true;
 
         SDL_Surface* tempSurface = IMG_Load(p_AssetPath.c_str());
@@ -39,7 +48,7 @@ namespace bliss::util
             return false;
         }
 
-        SDL_Texture* newTexture = SDL_CreateTextureFromSurface(&m_Instance.getRendererHandle(), tempSurface);
+        SDL_Texture* newTexture = SDL_CreateTextureFromSurface(renderer, tempSurface);
         if (!newTexture)
         {
             // TODO: Log errors here
@@ -58,5 +67,10 @@ namespace bliss::util
             m_TextureMap[p_KeyName] = newTexture;
 
         return true;
+    }
+
+    std::unordered_map<std::string, SDL_Texture*> ResourceManager::getTextures() const
+    {
+        return m_TextureMap;
     }
 }

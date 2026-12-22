@@ -7,7 +7,6 @@
 
 int main()
 {
-    auto& instance = bliss::core::SdlContext::getInstance();
-    bliss::core::Game game(instance);
+    bliss::core::Game game;
     game.run();
 }
